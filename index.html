@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script data-goatcounter="https://coldstartkits.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What to quote, and what it pays you - Slow Stack</title>
+<meta name="description" content="Put in the hours you think a job takes, your day rate and your costs, and get the price to quote, what it actually pays you an hour once revisions and admin are counted, and the paragraph for the proposal. Free, no signup, nothing leaves your browser.">
+<link rel="canonical" href="https://coldstartkits.github.io/quote-checker/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cold Start">
+<meta property="og:title" content="What to quote, and what it pays you">
+<meta property="og:description" content="The price to send, and the hourly rate you end up earning once the revisions and the admin are counted.">
+<meta property="og:url" content="https://coldstartkits.github.io/quote-checker/">
+<meta property="og:image" content="https://coldstartkits.github.io/quote-checker/quote-checker.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Two figures on a paper background: the price to quote, and what it pays an hour.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What to quote, and what it pays you">
+<meta name="twitter:description" content="The price to send, and the hourly rate you end up earning once the revisions and the admin are counted.">
+<meta name="twitter:image" content="https://coldstartkits.github.io/quote-checker/quote-checker.png">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23FBFAF6'/%3E%3Crect x='7' y='6' width='18' height='20' rx='1.5' fill='none' stroke='%23191919' stroke-width='1.8'/%3E%3Cpath d='M11 12h10M11 16h10M11 20h6' stroke='%23191919' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --paper:#FBFAF6; --card:#FFFFFF; --ink:#191919; --ink-soft:#5E5A52;
+    --rule:#DCD6C9; --rule-soft:#EFEBE2; --wash:#F4F1E9; --pen:#A33B2A;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:640px; margin:0 auto; padding:18px 20px 72px}
+  header.bar{display:flex; align-items:center; gap:10px; padding:6px 0 22px; border-bottom:1px solid var(--rule)}
+  .mark{width:24px; height:24px; flex:0 0 auto; display:block}
+  .brand{font-size:14px; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:var(--ink)}
+  .brand span{color:var(--ink-soft); font-weight:400; letter-spacing:.02em; text-transform:none; font-size:13px}
+  h1{font-family:Georgia,"Iowan Old Style","Times New Roman",serif; font-size:31px; line-height:1.18; margin:24px 0 14px; letter-spacing:-.01em}
+  h2{font-size:13px; letter-spacing:.11em; text-transform:uppercase; color:var(--ink-soft); margin:34px 0 10px; font-weight:700}
+  h3{font-family:Georgia,"Iowan Old Style","Times New Roman",serif; font-size:19px; line-height:1.3; margin:0 0 8px}
+  p{margin:0 0 14px}
+  .lede{font-size:18px; color:var(--ink-soft)}
+  .small{font-size:15px; color:var(--ink-soft)}
+  .tiny{font-size:13px; color:var(--ink-soft)}
+  .card{background:var(--card); border:1px solid var(--rule); border-radius:4px; padding:20px 18px; margin:0 0 16px}
+  .field{margin:0 0 16px}
+  .field:last-child{margin-bottom:0}
+  label{display:block; font-size:14px; font-weight:600; margin-bottom:5px}
+  .hint{font-weight:400; color:var(--ink-soft)}
+  input[type=text]{
+    width:100%; min-height:50px; padding:11px 13px; font-size:17px; font-family:inherit;
+    color:var(--ink); background:#fff; border:1px solid var(--rule); border-radius:3px;
+    -webkit-appearance:none; appearance:none; font-variant-numeric:tabular-nums;
+  }
+  input[type=text]:focus{outline:2px solid var(--ink); outline-offset:1px}
+  .pair{display:flex; gap:12px}
+  .pair .field{flex:1; min-width:0}
+  .money{position:relative; display:block}
+  .money input{padding-left:30px}
+  .money .sym{position:absolute; left:12px; top:50%; transform:translateY(-50%); font-size:17px; color:var(--ink-soft); pointer-events:none}
+  select.cur{
+    font:inherit; font-size:14px; padding:6px 8px; border:1px solid var(--rule); border-radius:3px;
+    background:#fff; color:var(--ink); -webkit-appearance:none; appearance:none; cursor:pointer;
+  }
+  .figs{border-top:1px solid var(--ink); margin-top:6px}
+  .fig{padding:18px 0 16px; border-bottom:1px solid var(--rule)}
+  .fig:last-of-type{border-bottom:0; padding-bottom:4px}
+  .lbl{font-size:12px; letter-spacing:.11em; text-transform:uppercase; font-weight:700; color:var(--ink-soft)}
+  .big{
+    font-family:Georgia,"Iowan Old Style","Times New Roman",serif;
+    font-size:48px; line-height:1.05; font-weight:700; letter-spacing:-.02em;
+    margin:6px 0 4px; font-variant-numeric:tabular-nums;
+  }
+  .big.second{font-size:38px}
+  .sub{font-size:14px; color:var(--ink-soft)}
+  .pen{color:var(--pen)}
+  .gap{margin:16px 0 0; padding:14px 0 0; border-top:1px solid var(--rule); font-size:15px; line-height:1.5}
+  .explain{font-size:15px; margin:14px 0 0}
+  textarea{
+    width:100%; min-height:220px; padding:14px; font-family:inherit; font-size:16px; line-height:1.5;
+    color:var(--ink); background:#fff; border:1px solid var(--rule); border-radius:3px; resize:vertical;
+  }
+  textarea:focus{outline:2px solid var(--ink); outline-offset:1px}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:100%; min-height:52px; padding:13px 20px; border-radius:3px;
+    font-size:16px; font-weight:600; font-family:inherit; cursor:pointer;
+    border:1px solid var(--ink); background:var(--ink); color:#fff; text-align:center;
+  }
+  .btn:active{background:#000}
+  .btn-ghost{background:transparent; color:var(--ink)}
+  .btn-ghost:active{background:var(--wash)}
+  .btn-row{display:flex; gap:10px; margin-top:12px}
+  .btn-row .btn{flex:1; width:auto}
+  ul.plain{margin:0 0 14px; padding-left:18px}
+  ul.plain li{margin:0 0 7px}
+  .next{margin:36px 0 0; padding-top:20px; border-top:1px solid var(--rule)}
+  .next a{color:var(--ink); font-weight:700; text-decoration:underline; text-underline-offset:3px}
+  footer{margin-top:30px; padding-top:16px; border-top:1px solid var(--rule); font-size:13px; color:var(--ink-soft); line-height:1.5}
+  .flash{
+    position:fixed; left:50%; transform:translateX(-50%); bottom:24px; background:var(--ink); color:#fff;
+    padding:10px 18px; border-radius:999px; font-size:14px; font-weight:600; opacity:0;
+    pointer-events:none; transition:opacity .2s ease; z-index:9; max-width:88vw; text-align:center;
+  }
+  .flash.on{opacity:1}
+  .visually-hidden{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+  @media (min-width:560px){
+    h1{font-size:37px}
+    .card{padding:24px 24px}
+    .big{font-size:56px}
+    .big.second{font-size:44px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="6" y="5" width="20" height="23" rx="1.5" fill="none" stroke="#191919" stroke-width="1.7"/>
+      <path d="M10.5 11.5h11M10.5 16h11M10.5 20.5h6.5" stroke="#191919" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <div class="brand">Slow Stack <span>free tool</span></div>
+  </header>
+
+  <h1>What to quote, and what it actually pays you.</h1>
+
+  <p class="lede">A quote is two numbers, and most of them only show one. Here you get the price to send, and the hourly rate you end up earning once the revisions and the admin are counted, which is the number that decides whether the job was worth taking.</p>
+  <p class="small">No signup, no email, nothing to install. Nothing you type leaves this browser.</p>
+  <p class="small">The numbers below are an example, already filled in. Change any of them.</p>
+
+  <h2>Your numbers</h2>
+  <div class="card">
+    <div class="field">
+      <label for="hours">Hours of work you think it takes</label>
+      <input type="text" id="hours" value="26" inputmode="decimal" autocomplete="off" aria-describedby="hours-hint">
+      <div class="tiny" id="hours-hint">The part you can picture: the doing of it.</div>
+    </div>
+    <div class="pair">
+      <div class="field">
+        <label for="rate">Your day rate</label>
+        <div class="money">
+          <span class="sym" data-sym>$</span>
+          <input type="text" id="rate" value="400" inputmode="decimal" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <label for="materials">Materials you pay for</label>
+        <div class="money">
+          <span class="sym" data-sym>$</span>
+          <input type="text" id="materials" value="180" inputmode="decimal" autocomplete="off">
+        </div>
+      </div>
+    </div>
+    <div class="pair">
+      <div class="field">
+        <label for="rounds">Rounds of revision <span class="hint">included</span></label>
+        <input type="text" id="rounds" value="2" inputmode="decimal" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="perRound">Hours a round takes</label>
+        <input type="text" id="perRound" value="3" inputmode="decimal" autocomplete="off">
+      </div>
+    </div>
+    <div class="pair">
+      <div class="field">
+        <label for="admin">Admin <span class="hint">(hours)</span></label>
+        <input type="text" id="admin" value="4" inputmode="decimal" autocomplete="off" aria-describedby="admin-hint">
+        <div class="tiny" id="admin-hint">Quoting, calls, invoicing, chasing.</div>
+      </div>
+      <div class="field">
+        <label for="contingency">Contingency <span class="hint">(%)</span></label>
+        <input type="text" id="contingency" value="15" inputmode="decimal" autocomplete="off" aria-describedby="cont-hint">
+        <div class="tiny" id="cont-hint">For the parts that run over.</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>The two numbers</h2>
+  <div class="card">
+    <div class="figs">
+      <div class="fig">
+        <div class="lbl">Quote this</div>
+        <div class="big" id="quote" aria-live="polite">$2,020</div>
+        <div class="sub" id="quote-sub"></div>
+      </div>
+      <div class="fig">
+        <div class="lbl">What it pays you an hour</div>
+        <div class="big second" id="real">$51.11</div>
+        <div class="sub" id="real-sub"></div>
+      </div>
+    </div>
+    <p class="gap" id="gap"></p>
+    <p class="explain" id="explain"></p>
+  </div>
+
+  <h2>The paragraph for the proposal</h2>
+  <p class="small">The same numbers as a sentence you can paste in and edit. Payment terms are left out on purpose: those are your decision, not arithmetic.</p>
+  <div class="card">
+    <label for="para" class="visually-hidden">The paragraph</label>
+    <textarea id="para" spellcheck="true"></textarea>
+  </div>
+  <div class="btn-row">
+    <button class="btn" id="copy" type="button">Copy the paragraph</button>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-ghost" id="reset" type="button">Back to the example numbers</button>
+  </div>
+
+  <h2>What this does not know</h2>
+  <ul class="plain small">
+    <li>How fast you actually are. The hours are yours, and the estimate is the one thing no calculator can check.</li>
+    <li>Whether the client will say yes, or push back, or vanish. This prices the work, not the negotiation.</li>
+    <li>Tax, pension, holiday, the weeks with no work. A day rate is not a salary, and this does not pretend to be one.</li>
+    <li>What your competitor charges. If you are the cheapest in your market, that is a fact about your market, not your arithmetic.</li>
+  </ul>
+  <p class="tiny">It is arithmetic, not advice. If the answer looks wrong, the input that is wrong is almost always the hours.</p>
+
+  <section class="next">
+    <h3>If that number is higher than what you charge now</h3>
+    <p class="small">The arithmetic is the easy half. The other half is the clients you already have, who are on the rate you set three years ago: the rate is not the problem, the sentence is. Slow Stack's The Rate Letter is that sentence, written out. One number, one date, one letter, four sentences with the blanks marked, and the replies for yes, silence and no, including the one that keeps the client at a smaller scope rather than a smaller rate. A ten-page printable kit, A4 and US Letter, $12.</p>
+    <p><a href="https://slowstack.gumroad.com/l/rate-letter?utm_source=coldstartkits&amp;utm_medium=quote-checker&amp;utm_campaign=the-rate-letter" rel="noopener">The Rate Letter</a> <span class="tiny">(free sample on the same page)</span></p>
+    <p class="small" style="margin-top:22px">And for after the quote goes out: a quote that goes quiet is not a no. It arrived while somebody was deciding, the week took over, and now it sits in an inbox where nothing is happening with it. <a href="https://slowstack.gumroad.com/l/xhcftn?utm_source=coldstartkits&amp;utm_medium=quote-checker&amp;utm_campaign=the-quiet-quote" rel="noopener">The Quiet Quote</a> is that half: a log with the next date already on it, three notes written out, and the re-quote for the yes that arrives late. Thirteen pages, $12.</p>
+  </section>
+
+  <footer>
+    <p>Made by Slow Stack, which sells the printed version of this week: quotes, orders, rates. This page works in your browser: nothing you type is stored or sent anywhere, and there is no account to make.</p>
+    <p class="tiny">GoatCounter counts visits without cookies. Your quote inputs are not sent to it. Currency is a label only; nothing is converted.</p>
+  </footer>
+</div>
+
+<div class="flash" id="flash" role="status"></div>
+<p class="visually-hidden" id="live" aria-live="polite"></p>
+
+<noscript>
+  <div class="wrap"><p>This page does the arithmetic in your browser, so it needs JavaScript on. Nothing is sent anywhere either way.</p></div>
+</noscript>
+
+<script>
+/*ENGINE-START*/
+/* An eight-hour billable day, which is what a day rate means. */
+var HOURS_IN_A_DAY = 8;
+
+var DEFAULTS = { hours: 26, rate: 400, materials: 180, rounds: 2, perRound: 3,
+                 admin: 4, contingency: 15 };
+
+var WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven',
+             'eight', 'nine', 'ten', 'eleven', 'twelve'];
+
+function numberWord(n){
+  n = Math.round(n);
+  return (n >= 0 && n < WORDS.length) ? WORDS[n] : String(n);
+}
+
+/* Reads a number the way people type one: 1.200,50 and 1,200.50 both work. */
+function num(v){
+  var s = String(v == null ? '' : v).replace(/[^0-9.,]/g, '');
+  if (!s) return NaN;
+  var lastComma = s.lastIndexOf(','), lastDot = s.lastIndexOf('.');
+  if (lastComma > -1 && lastDot > -1) {
+    if (lastComma > lastDot) { s = s.replace(/\./g, '').replace(',', '.'); }
+    else { s = s.replace(/,/g, ''); }
+  } else if (lastComma > -1) {
+    s = s.replace(',', '.');
+  }
+  var n = parseFloat(s);
+  return isFinite(n) ? n : NaN;
+}
+
+function cents(n){ return Math.round(n * 100) / 100; }
+
+function fmt(n, cur){
+  cur = cur || '$';
+  var s = Math.abs(cents(n)).toFixed(2).split('.');
+  s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return (n < 0 ? '-' : '') + cur + s[0] + '.' + s[1];
+}
+
+/* Drops the cents on a whole amount: $2,020, not $2,020.00. */
+function fmtShort(n, cur){
+  cur = cur || '$';
+  var full = fmt(n, cur);
+  return full.slice(-3) === '.00' ? full.slice(0, -3) : full;
+}
+
+/*
+  The whole sum, in one place.
+
+  hourly        the day rate spread over an eight-hour day
+  revisions     rounds x hours a round: work that is not optional
+  billable      production plus revisions, with the contingency on top
+  fee           billable x hourly, plus the materials you pay for
+  allHours      every hour the job takes, including the admin
+  realHourly    what the fee pays for each of those hours
+  naiveFee      hours x hourly + materials: the quote almost everyone sends
+  gap           what that naive quote leaves on the table
+*/
+function computeQuote(input){
+  function read(key){
+    var raw = input ? input[key] : undefined;
+    // A minus sign is dropped by num() below, so a typed negative is caught
+    // here and treated as unreadable: the example value stands in.
+    var negative = /^\s*-/.test(String(raw == null ? '' : raw));
+    var n = num(raw);
+    if (negative || !isFinite(n) || n < 0) n = DEFAULTS[key];
+    return n;
+  }
+  var hours = read('hours'), rate = read('rate'), materials = read('materials'),
+      rounds = read('rounds'), perRound = read('perRound'), admin = read('admin'),
+      contingency = read('contingency');
+
+  var hourly = rate / HOURS_IN_A_DAY;
+  var revisions = rounds * perRound;
+  var billable = (hours + revisions) * (1 + contingency / 100);
+  var fee = billable * hourly + materials;
+  var allHours = hours + revisions + admin;
+  var realHourly = allHours > 0 ? (fee - materials) / allHours : 0;
+  var naiveFee = hours * hourly + materials;
+  var naiveHourly = allHours > 0 ? (naiveFee - materials) / allHours : 0;
+
+  return {
+    hours: hours, rate: rate, materials: materials, rounds: rounds,
+    perRound: perRound, admin: admin, contingency: contingency,
+    hourly: hourly, revisions: revisions, billable: billable, fee: fee,
+    allHours: allHours, realHourly: realHourly, realDay: realHourly * HOURS_IN_A_DAY,
+    naiveFee: naiveFee, naiveHourly: naiveHourly, gap: fee - naiveFee
+  };
+}
+
+/* Hours read better as 36.8 than as 36.800000000000004. */
+function fmtHours(n){
+  var r = Math.round(n * 10) / 10;
+  return Math.abs(r - Math.round(r)) < 0.05 ? String(Math.round(r)) : r.toFixed(1);
+}
+
+/* One sentence that shows the arithmetic rather than asserting the answer. */
+function explainSentence(q, cur){
+  var s = 'Your day rate is ' + fmtShort(q.rate, cur) + ' over eight hours, so ' + fmt(q.hourly, cur) + ' an hour. ';
+  s += q.hours + ' hours of work plus ' + fmtHours(q.revisions) + ' of revisions is ' + fmtHours(q.hours + q.revisions) + ' hours';
+  if (q.contingency > 0) {
+    s += '; add ' + q.contingency + '% for the parts that run over and you are pricing ' + fmtHours(q.billable) + ' hours';
+  } else {
+    s += ', with no contingency on top';
+  }
+  s += '. That comes to ' + fmtShort(q.fee, cur) + ' with the ' + fmtShort(q.materials, cur) + ' of materials.';
+  s += ' The job still takes ' + fmtHours(q.allHours) + ' hours, because the ' + fmtHours(q.admin) +
+       ' hours of admin do not go away, so the fee pays ' + fmt(q.realHourly, cur) + ' an hour.';
+  return s;
+}
+
+function paragraphText(q, cur){
+  var bits = [];
+  if (q.rounds > 0) {
+    bits.push('up to ' + numberWord(q.rounds) + (q.rounds === 1 ? ' round' : ' rounds') + ' of revisions');
+  }
+  if (q.materials > 0) bits.push(fmtShort(q.materials, cur) + ' of materials and expenses');
+  var out = 'The price for this is ' + fmtShort(q.fee, cur) + '.';
+  if (bits.length === 2) {
+    out += ' That covers the work as described, ' + bits[0] + ', and ' + bits[1] + '.';
+  } else if (bits.length === 1) {
+    out += ' That covers the work as described and ' + bits[0] + '.';
+  } else {
+    out += ' That covers the work as described.';
+  }
+  out += ' If anything outside that comes up, I will send you a revised estimate before doing the extra work.';
+  return out;
+}
+
+function gapSentence(q, cur){
+  if (q.gap > 0.005) {
+    return 'Quoted the obvious way, ' + q.hours + ' hours at your rate plus materials, it would be ' +
+      fmtShort(q.naiveFee, cur) + ', which pays ' + fmt(q.naiveHourly, cur) + ' an hour across the same ' +
+      q.allHours + ' hours. The difference is ' + fmtShort(q.gap, cur) + ' of work you would have done for nothing.';
+  }
+  if (q.gap < -0.005) {
+    return 'The obvious quote would be higher than this one, which means one of the numbers above is doing something you did not intend.';
+  }
+  return 'With no revisions, no admin and no contingency the two quotes are the same number: ' +
+    fmtShort(q.naiveFee, cur) + '. That is the version where the job goes exactly to plan, which is the version that does not happen.';
+}
+/*ENGINE-END*/
+
+(function(){
+  var cur = '$';
+  var els = {
+    quote: document.getElementById('quote'),
+    quoteSub: document.getElementById('quote-sub'),
+    real: document.getElementById('real'),
+    realSub: document.getElementById('real-sub'),
+    gap: document.getElementById('gap'),
+    explain: document.getElementById('explain'),
+    para: document.getElementById('para'),
+    flash: document.getElementById('flash'),
+    live: document.getElementById('live')
+  };
+  var FIELDS = ['hours', 'rate', 'materials', 'rounds', 'perRound', 'admin', 'contingency'];
+  var edited = false;
+
+  function values(){
+    var out = {};
+    FIELDS.forEach(function(f){
+      var el = document.getElementById(f);
+      out[f] = el ? el.value : '';
+    });
+    return out;
+  }
+
+  function render(){
+    var q = computeQuote(values());
+    var whole = fmtShort(q.fee, cur);
+
+    els.quote.textContent = whole;
+    var bits = [q.hours + (q.hours === 1 ? ' hour' : ' hours') + ' of work'];
+    if (q.revisions > 0) bits.push(fmtHours(q.revisions) + ' of revisions');
+    if (q.contingency > 0) bits.push(q.contingency + '% contingency');
+    if (q.materials > 0) bits.push(fmtShort(q.materials, cur) + ' of materials');
+    els.quoteSub.textContent = bits.length > 1
+      ? bits.slice(0, -1).join(', ') + ', and ' + bits[bits.length - 1] + '.'
+      : bits[0] + '.';
+
+    els.real.textContent = fmt(q.realHourly, cur);
+    els.realSub.textContent = 'or ' + fmtShort(q.realDay, cur) + ' for an eight-hour day, across the ' +
+      q.allHours + ' hours the job really takes.';
+
+    els.gap.textContent = gapSentence(q, cur);
+    els.gap.className = 'gap' + (q.gap > 0.005 ? ' pen' : '');
+    els.explain.textContent = 'How this is worked out: ' + explainSentence(q, cur);
+    els.para.value = paragraphText(q, cur);
+    els.live.textContent = 'Quote ' + whole + ', which pays ' + fmt(q.realHourly, cur) + ' an hour.';
+    return q;
+  }
+
+  function flash(msg){
+    els.flash.textContent = msg;
+    els.flash.classList.add('on');
+    setTimeout(function(){ els.flash.classList.remove('on'); }, 2000);
+  }
+
+  FIELDS.forEach(function(f){
+    var el = document.getElementById(f);
+    if (!el) return;
+    el.addEventListener('input', function(){
+      edited = true;
+      render();
+    });
+  });
+
+  document.getElementById('reset').addEventListener('click', function(){
+    FIELDS.forEach(function(f){
+      var el = document.getElementById(f);
+      if (el) el.value = String(DEFAULTS[f]);
+    });
+    edited = false;
+    render();
+    flash('Back to the example numbers.');
+  });
+
+  document.getElementById('copy').addEventListener('click', function(){
+    var text = els.para.value;
+    var done = function(){ flash('Copied. Paste it into the proposal.'); };
+    var fallback = function(){
+      try {
+        els.para.focus();
+        els.para.select();
+        document.execCommand('copy');
+        done();
+      } catch(e){ flash('Copy failed. Select the text and copy it yourself.'); }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  document.querySelectorAll('[data-sym]').forEach(function(s){ s.textContent = cur; });
+  render();
+  void edited;
+})();
+</script>
+</body>
+</html>
